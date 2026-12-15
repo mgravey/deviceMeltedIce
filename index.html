@@ -16,11 +16,11 @@
 	<meta property="og:description"
 		content="From a light bulb to a billion AI prompts: turn electricity into lost Arctic sea ice.">
 	<meta property="og:url" content="https://www.mgravey.com/deviceMeltedIce/">
-	<meta property="og:image" content="https://www.mgravey.com/deviceMeltedIce/og-image.jpg">
-	<meta property="og:image:width" content="1200">
-	<meta property="og:image:height" content="630">
-	<meta property="og:image:alt" content="A sad penguin on a shrinking ice floe: 1 billion AI chatbot prompts melt about 415 m² of Arctic sea ice.">
-	<meta name="twitter:card" content="summary_large_image">
+	<meta property="og:image" content="https://www.mgravey.com/deviceMeltedIce/sad-penguin.jpg">
+	<meta property="og:image:width" content="1024">
+	<meta property="og:image:height" content="1024">
+	<meta property="og:image:alt" content="Illustration of a crying penguin">
+	<meta name="twitter:card" content="summary">
 	<link rel="icon" href="sad-penguin.svg" type="image/svg+xml">
 	<link rel="apple-touch-icon" href="apple-touch-icon.png">
 	<link rel="alternate" type="text/markdown" href="llms.txt" title="Method, data and URL parameters for LLMs">
@@ -35,7 +35,7 @@
 		"operatingSystem": "Any",
 		"inLanguage": "en",
 		"isAccessibleForFree": true,
-		"image": "https://www.mgravey.com/deviceMeltedIce/og-image.jpg",
+		"image": "https://www.mgravey.com/deviceMeltedIce/sad-penguin.jpg",
 		"author": { "@type": "Person", "name": "Mathieu Gravey", "url": "https://www.mgravey.com" },
 		"citation": "Notz, D. & Stroeve, J. (2016). Observed Arctic sea-ice loss directly follows anthropogenic CO2 emission. Science, 354(6313), 747–750. https://doi.org/10.1126/science.aag2345"
 	}
@@ -161,9 +161,10 @@
 			<summary>How is this computed?</summary>
 			<ol>
 				<li><strong>Electricity</strong> = power × duration × quantity (or energy per use × quantity).
-					Equipment that runs in a data centre also gets the building's overhead for cooling and power
-					conversion: we multiply by a <abbr title="Power Usage Effectiveness">PUE</abbr> of
-					<span id="pue-value"></span> (a 10 kW server makes the data centre draw about 12 kW from the grid).</li>
+					For GPU equipment ratings that exclude cooling and power conversion, we multiply by a
+					<abbr title="Power Usage Effectiveness">PUE</abbr> of <span id="pue-value"></span>
+					(a 10 kW server makes the data centre draw about 12 kW from the grid).
+					Epoch AI's per-prompt estimates already include data-centre overhead.</li>
 				<li><strong>CO₂</strong> = electricity × carbon intensity of the country's electricity, from
 					<a href="https://ember-energy.org/data/yearly-electricity-data/">Ember</a> (latest available year,
 					data <span id="data-updated"></span>).</li>

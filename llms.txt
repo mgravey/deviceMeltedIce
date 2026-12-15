@@ -10,7 +10,7 @@ Source code: https://github.com/mgravey/deviceMeltedIce
 ```
 energy_Wh   = power_W × duration_h × quantity          (devices with a power rating)
 energy_Wh   = energy_per_use_Wh × quantity             (per-use items such as AI prompts)
-energy_Wh  ×= 1.2                                      (only for data-centre equipment: PUE overhead)
+energy_Wh  ×= 1.2                                      (only for equipment ratings that exclude data-centre overhead)
 co2_g       = energy_Wh / 1000 × grid_intensity_gCO2_per_kWh
 sea_ice_m2  = co2_g / 1e6 × 3                          (3 m² of sea ice per tonne of CO₂)
 ```
@@ -21,7 +21,7 @@ Equivalent: 1 g of CO₂ ≈ 3 mm² of Arctic sea ice. At the world-average grid
 
 - **3 m² of September Arctic sea ice lost per tonne of CO₂**: observed linear relationship between cumulative anthropogenic CO₂ emissions and September Arctic sea-ice area. Notz, D. & Stroeve, J. (2016), *Observed Arctic sea-ice loss directly follows anthropogenic CO2 emission*, Science 354(6313), 747–750. https://doi.org/10.1126/science.aag2345
 - **Grid carbon intensity (gCO₂/kWh)**: Ember yearly electricity data (CC-BY-4.0), most recent year available per country (2025 for most countries, 2024 or older for some). https://ember-energy.org/data/yearly-electricity-data/ The full table is in https://www.mgravey.com/deviceMeltedIce/data/intensity.js
-- **PUE 1.2**: power usage effectiveness of a modern large data centre. A data centre draws more electricity than its servers because of cooling and power conversion: a 10 kW server makes the facility draw about 12 kW. Applied only to AI prompts and GPU systems.
+- **PUE 1.2**: power usage effectiveness of a modern large data centre. A data centre draws more electricity than its servers because of cooling and power conversion: a 10 kW server makes the facility draw about 12 kW. Applied to GPU equipment ratings only. Epoch AI’s per-prompt estimates already include data-centre overhead.
 - **Chatbot prompt, 0.3 Wh**: Epoch AI (2025) estimate for a typical ChatGPT (GPT-4o) query, https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use. Consistent with Google's median of 0.24 Wh per Gemini text prompt (https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference) and OpenAI's stated average of 0.34 Wh per ChatGPT query (https://blog.samaltman.com/the-gentle-singularity). Reasoning models, image and video generation use considerably more.
 - **Long-document prompt, 2.5 Wh**: Epoch AI estimate for a query with ~10,000 input tokens.
 - **GPU systems**: maximum power from NVIDIA documentation (DGX H100 10.2 kW, DGX B200 14.3 kW); GB200 NVL72 rack ≈ 120 kW (third-party estimates). Real average use is usually lower.
@@ -29,7 +29,7 @@ Equivalent: 1 g of CO₂ ≈ 3 mm² of Arctic sea ice. At the world-average grid
 
 ## Devices (id, power or energy per use)
 
-| id | device | value | data centre (×1.2) |
+| id | device | value | add PUE (×1.2) |
 |---|---|---|---|
 | led | LED light bulb | 8 W | no |
 | bulb | incandescent light bulb | 60 W | no |
@@ -50,8 +50,8 @@ Equivalent: 1 g of CO₂ ≈ 3 mm² of Arctic sea ice. At the world-average grid
 | gaming | gaming PC | 450 W | no |
 | console | game console | 150 W | no |
 | tv | large LED TV | 100 W | no |
-| prompt | chatbot prompt | 0.3 Wh per prompt | yes |
-| longprompt | long-document prompt (~10k tokens) | 2.5 Wh per prompt | yes |
+| prompt | chatbot prompt | 0.3 Wh per prompt | no |
+| longprompt | long-document prompt (~10k tokens) | 2.5 Wh per prompt | no |
 | dgxh100 | NVIDIA DGX H100 (8 GPUs) | 10,200 W | yes |
 | dgxb200 | NVIDIA DGX B200 (8 GPUs) | 14,300 W | yes |
 | nvl72 | NVIDIA GB200 NVL72 rack (72 GPUs) | 120,000 W | yes |
@@ -65,8 +65,8 @@ World 458 · European Union 209 · United States 384 · China 526 · India 671 �
 
 | scenario | grid | electricity | CO₂ | sea ice |
 |---|---|---|---|---|
-| 1 chatbot prompt | World (458) | 0.36 Wh | 0.165 g | ≈ 0.5 mm² (a grain of sand) |
-| 1 billion chatbot prompts | United States (384) | 360 MWh | 138 t | ≈ 415 m² (1.6 tennis courts) |
+| 1 chatbot prompt | World (458) | 0.3 Wh | 0.137 g | ≈ 0.41 mm² (a grain of sand) |
+| 1 billion chatbot prompts | United States (384) | 300 MWh | 115 t | ≈ 346 m² (1.3 tennis courts) |
 | Large LED TV, 3 hours | Germany (330) | 0.3 kWh | 99 g | ≈ 3 cm² |
 | Fridge, 1 year | Austria (117) | 307 kWh | 36 kg | ≈ 0.11 m² |
 | EV charging, 8 hours | France (41) | 59 kWh | 2.4 kg | ≈ 73 cm² |

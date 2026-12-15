@@ -8,7 +8,7 @@ Live at https://www.mgravey.com/deviceMeltedIce/
 
 electricity (kWh) × grid carbon intensity (gCO₂/kWh) × 3 m² of September Arctic sea ice per tonne of CO₂
 ([Notz & Stroeve, 2016](https://doi.org/10.1126/science.aag2345)).
-Data-centre equipment (AI prompts, GPU servers) also gets a PUE overhead of 1.2.
+GPU equipment ratings get a PUE multiplier of 1.2. Epoch AI's per-prompt estimates already include data-centre overhead, so they are used as-is.
 The full methodology and sources are on the page.
 
 ## Files

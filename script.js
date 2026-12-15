@@ -127,7 +127,7 @@ function compute() {
 	let wh = d.wh
 		? d.wh * quantity
 		: (d.id === 'custom' ? num('custom') : d.w) * num('duration') * HOURS[$('unit').value] * quantity;
-	if (d.dc) wh *= PUE;
+	if (d.addPue) wh *= PUE;
 	const c = countries[$('country').value];
 	const co2 = wh / 1000 * c.g;                // g
 	const area = co2 / 1e6 * ICE_PER_TONNE;     // m²
